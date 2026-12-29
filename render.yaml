@@ -1,0 +1,42 @@
+databases:
+  - name: eventra-deep-aswani-db
+    databaseName: eventra
+    user: eventra
+    plan: free
+
+services:
+  - type: web
+    name: eventra-deep-aswani
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate
+    startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DB_ENGINE
+        value: django.db.backends.postgresql
+      - key: DB_NAME
+        fromDatabase:
+          name: eventra-deep-aswani-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: eventra-deep-aswani-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: eventra-deep-aswani-db
+          property: password
+      - key: DB_HOST
+        fromDatabase:
+          name: eventra-deep-aswani-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: eventra-deep-aswani-db
+          property: port
+      - key: DJANGO_TRUST_PROXY_SSL_HEADER
+        value: "True"
