@@ -1,0 +1,56 @@
+openapi: 3.1.0
+info:
+  title: Eventra Verification Endpoint
+  version: 1.0.0
+  description: >-
+    Eventra is primarily a server-rendered Django application. This contract
+    documents the JSON endpoint used by the organizer QR scanner. It requires
+    an authenticated organizer session, ownership of the event, and the usual
+    Django CSRF protection for session-authenticated POST requests.
+servers:
+  - url: https://{host}
+    variables:
+      host:
+        default: events.example.com
+paths:
+  /organizer/events/{event_id}/scanner/verify/:
+    post:
+      summary: Verify and check in a ticket
+      description: Checks a ticket code for an event owned by the authenticated organizer.
+      parameters:
+        - name: event_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [code]
+              properties:
+                code:
+                  type: string
+                  maxLength: 128
+      responses:
+        "200":
+          description: Verification result, including valid, already used, or invalid states.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                  code:
+                    type: string
+                  message:
+                    type: string
+        "400":
+          description: Malformed request or missing ticket code.
+        "403":
+          description: User is not authorized as an organizer.
+        "404":
+          description: Event does not exist or is not owned by this organizer.

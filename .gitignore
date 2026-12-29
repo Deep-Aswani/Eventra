@@ -4,8 +4,7 @@ __pycache__/
 *.py[cod]
 db.sqlite3
 demo.sqlite3
-/media/
-/staticfiles/
+media/
+staticfiles/
 .pytest_cache/
 .playwright-mcp/
-*.md

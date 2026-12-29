@@ -3,17 +3,20 @@
 
 import os
 import sys
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(BASE_DIR / "src"))
 
 
 def main() -> None:
-    """Run administrative commands."""
     os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
     try:
         from django.core.management import execute_from_command_line
     except ImportError as exc:
         raise ImportError(
-            "Django could not be imported. Install requirements with "
-            "`py -m pip install -r requirements.txt`."
+            "Django could not be imported. Install dependencies with "
+            "`python -m pip install -r backend/requirements.txt`."
         ) from exc
     execute_from_command_line(sys.argv)
 

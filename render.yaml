@@ -9,8 +9,8 @@ services:
     name: eventra-deep-aswani
     runtime: python
     plan: free
-    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate
-    startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT
+    buildCommand: pip install -r backend/requirements.txt && python backend/manage.py collectstatic --noinput && python backend/manage.py migrate
+    startCommand: gunicorn --chdir backend/src config.wsgi:application --bind 0.0.0.0:$PORT
     envVars:
       - key: DJANGO_SECRET_KEY
         generateValue: true
@@ -40,3 +40,6 @@ services:
           property: port
       - key: DJANGO_TRUST_PROXY_SSL_HEADER
         value: "True"
+
+
+
