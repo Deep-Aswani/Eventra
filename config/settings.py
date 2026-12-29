@@ -83,7 +83,7 @@ ASGI_APPLICATION = "config.asgi.application"
 
 DATABASES = {
     "default": {
-        "ENGINE": "django.db.backends.postgresql",
+        "ENGINE": os.getenv("DB_ENGINE", "django.db.backends.postgresql"),
         "NAME": os.getenv("DB_NAME", "eventra"),
         "USER": os.getenv("DB_USER", "eventra"),
         "PASSWORD": os.getenv("DB_PASSWORD", ""),
