@@ -1,0 +1,6 @@
+<article class="event-card{% if featured %} event-card-featured{% endif %}">
+  <a class="event-card-image-link" href="{% url 'events:event_detail' slug=event.slug %}" aria-label="View {{ event.title }}">
+    {% if event.banner_image %}<img class="event-card-image" src="{{ event.banner_image.url }}" alt="">{% else %}<div class="event-card-image event-image-placeholder category-{{ event.category|lower }}" aria-hidden="true"><span>{{ event.get_category_display }}</span><strong>{{ event.start_time|date:"d" }}</strong></div>{% endif %}
+  </a>
+  <div class="event-card-content"><p class="event-card-date">{{ event.start_time|date:"D, M j · g:i A" }}</p><h3><a href="{% url 'events:event_detail' slug=event.slug %}">{{ event.title }}</a></h3><div class="event-card-bottom"><span class="event-card-venue">{{ event.venue }}{% if event.city %}, {{ event.city }}{% endif %}</span>{% if event.starting_price != None %}<strong>{% if event.starting_price == 0 %}Free{% else %}From ₹{{ event.starting_price|floatformat:2 }}{% endif %}</strong>{% else %}<strong>Tickets soon</strong>{% endif %}</div></div>
+</article>

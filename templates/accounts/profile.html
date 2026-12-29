@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}My profile | Eventra{% endblock %}
+{% block content %}<section class="account-page"><div class="account-heading"><p class="auth-eyebrow">Account settings</p><h1>My profile</h1><p>Manage your account details{% if organizer_profile %} and organization information{% endif %}.</p></div><form method="post" class="profile-card" novalidate>{% csrf_token %}<h2>Personal details</h2>{% include "accounts/_form.html" with form=form %}{% if organization_form %}<hr><h2>Organization details</h2>{% include "accounts/_form.html" with form=organization_form %}{% endif %}<button class="button button-primary auth-submit" type="submit">Save changes</button></form></section>{% endblock %}

@@ -1,0 +1,131 @@
+/* Shared page, navigation, form, feedback, and data-table rules. */
+body{min-height:100vh;display:flex;flex-direction:column}
+#main-content{flex:1;width:100%;min-width:0}
+.site-header{position:relative;inset:auto;z-index:10;background:var(--indigo);color:var(--white)}
+.nav-shell{width:min(1280px,calc(100% - 48px));height:76px;gap:clamp(18px,3vw,42px)}
+.brand{flex:none;color:var(--white)}
+.brand-mark{width:34px;height:34px}
+.nav-menu{display:flex;align-items:center;justify-content:space-between;gap:24px;flex:1;min-width:0}
+.nav-links,.nav-actions{display:flex;align-items:center;gap:clamp(12px,1.7vw,24px);flex:none}
+.nav-link{display:inline-flex;align-items:center;min-height:40px;color:rgba(255,255,255,.76);font-size:13px;white-space:nowrap}
+.nav-link:hover,.nav-link:focus-visible{color:#fff}
+.nav-actions form{margin:0}
+.nav-logout{padding:8px 0;background:none;border:0}
+.nav-action{padding:10px 15px}
+.menu-toggle{flex:none;color:white}
+.button{min-height:42px;padding:11px 17px;border-radius:9px;font-size:14px;line-height:1.25;transition:transform .16s,box-shadow .16s,background-color .16s}
+.button:hover{transform:translateY(-1px)}
+.button:active{transform:translateY(0)}
+.button-primary{background:var(--violet);color:white;box-shadow:0 5px 14px rgba(89,64,216,.18)}
+.button-primary:hover{background:#4932bf}
+.button-quiet{background:var(--soft);color:#4932bf}
+.button-coral{background:var(--coral);color:white}
+.button:disabled,button:disabled{cursor:not-allowed;opacity:.58;transform:none;box-shadow:none}
+.skip-link{position:fixed;z-index:30;top:8px;left:8px;padding:10px 14px;transform:translateY(-150%);border-radius:8px;background:#fff;color:var(--indigo);box-shadow:0 4px 18px rgba(0,0,0,.2)}
+.skip-link:focus{transform:translateY(0)}
+main h1{font-family:var(--font-display);font-size:clamp(30px,4vw,42px);line-height:1.2;letter-spacing:-1.2px}
+.hero h1{font-size:clamp(42px,5vw,66px);line-height:1.16;letter-spacing:-2.7px}
+main h2,main h3{font-family:var(--font-display)}
+main input:not([type=checkbox]):not([type=radio]):not([type=hidden]),main select,main textarea{font-family:var(--font-body)}
+main input:focus-visible,main select:focus-visible,main textarea:focus-visible{outline:3px solid rgba(89,64,216,.22);outline-offset:1px;border-color:var(--violet)}
+main input[aria-invalid=true],main select[aria-invalid=true],main textarea[aria-invalid=true]{border-color:#e5484d}
+.messages{width:min(1160px,calc(100% - 40px));margin:14px auto;padding:0}
+.message{padding:12px 15px;border:1px solid #c9ecd9;border-radius:10px;background:#effaf4;color:#17613b}
+.message-error{border-color:#ffd1ce;background:#fff2f1;color:#9b342d}
+.message-warning{border-color:#f1dfae;background:#fff9e9;color:#795600}
+.message-info{border-color:#d5e5fa;background:#f2f7ff;color:#285c9a}
+.message-success{border-color:#c9ecd9;background:#effaf4;color:#17613b}
+.errorlist,.field-error{margin:.3rem 0 0;padding-left:1.1rem;color:#a8342e;font-size:.86rem}
+.site-footer{margin-top:auto;background:#1e1748}
+.footer-inner{width:min(1280px,calc(100% - 48px));min-height:96px}
+.footer-brand img{width:29px;height:29px}
+.footer-inner p,.footer-note{font-size:12px}
+.empty-state,.organizer-empty{color:var(--ink)}
+.empty-state p,.organizer-empty p{line-height:1.65}
+.table-wrap,.admin-table-wrap{max-width:100%;overscroll-behavior-inline:contain}
+.organizer-table th,.admin-table th{position:sticky;top:0;z-index:1}
+.organizer-table tbody tr:hover,.admin-table tbody tr:hover{background:#fbfaff}
+.organizer-table td,.admin-table td{line-height:1.5}
+.status-badge,.status-pill{font-weight:700}
+.status-draft,.status-off{background:#f1eff4;color:#5d5868}
+.status-active,.status-live,.status-confirmed,.status-succeeded,.status-used{background:#e8f7ef;color:#17613b}
+.status-pending,.status-pending_review,.status-pending_payment,.status-processing{background:#fff5dc;color:#805900}
+.status-rejected,.status-failed,.status-expired,.status-cancelled,.status-void{background:#fff0ef;color:#a33b34}
+.status-completed{background:#edf2fb;color:#415e91}
+.event-card:focus-within{box-shadow:0 0 0 3px rgba(89,64,216,.18),0 10px 24px rgba(36,27,82,.08)}
+.public-ticket-panel{box-shadow:0 9px 30px rgba(36,27,82,.065)}
+.booking-page,.scanner-page,.admin-page,.organizer-page,.events-page,.account-page{scroll-margin-top:18px}
+@media(max-width:960px){
+  .nav-shell{width:calc(100% - 36px);height:72px;gap:14px}
+  .menu-toggle{display:flex}
+  .nav-menu{display:none;position:absolute;top:calc(100% - 1px);left:18px;right:18px;max-height:calc(100vh - 88px);overflow-y:auto;padding:12px;background:var(--indigo);border:1px solid rgba(255,255,255,.16);border-radius:0 0 14px 14px;box-shadow:0 16px 32px rgba(18,12,49,.25)}
+  .nav-menu.is-open{display:flex;align-items:stretch;flex-direction:column;gap:4px}
+  .nav-links,.nav-actions{display:flex;align-items:stretch;flex-direction:column;gap:0;width:100%}
+  .nav-link{width:100%;min-height:42px;padding:10px 12px;border-radius:7px;white-space:normal}
+  .nav-link:hover,.nav-link:focus-visible{background:rgba(255,255,255,.08)}
+  .nav-link.active:after{display:none}
+  .nav-actions form{width:100%}
+  .nav-logout{text-align:left}
+  .nav-action{align-self:flex-start;margin:7px 10px}
+}
+@media(max-width:700px){
+  .nav-shell{width:calc(100% - 32px)}
+  .hero{min-height:690px;padding-top:52px}
+  .discover-section{width:100%}
+  .footer-inner{width:calc(100% - 36px);padding:20px 0}
+  .footer-brand{width:auto}
+  .footer-inner p{flex:1}
+  .footer-note{width:100%;margin:0}
+  .events-filter-form .button,.auth-submit{width:100%}
+  .public-ticket-panel{order:initial}
+  .event-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .event-card-image{height:165px}
+}
+@media(max-width:560px){
+  .event-card-grid{grid-template-columns:1fr}
+  .event-card-image{height:205px}
+  .event-card-featured .event-card-image{height:220px}
+  .footer-inner{align-items:flex-start;flex-direction:column;gap:8px}
+  .section-heading,.events-results-heading{align-items:flex-start;flex-direction:column}
+  .public-event-page,.events-page,.organizer-page,.admin-page,.booking-page,.scanner-page{width:calc(100% - 32px)}
+  .admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){.button,.event-card{transition:none}}
+
+/* Eventra's shared visual system. */
+:root{
+  --indigo:#241b52;--violet:#5940d8;--coral:#ff6b61;--paper:#f6f5f2;--white:#fff;
+  --ink:#26242b;--muted:#716f78;--line:rgba(38,36,43,.12);--soft:#f0edff;
+  --radius-sm:8px;--radius-card:14px;--radius-panel:18px;--ease-ui:180ms ease;
+}
+body{background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums lining-nums}
+.site-header{background:var(--indigo)}
+.button,.button-light,.button-primary,.button-quiet,.button-coral{min-height:44px;border-radius:var(--radius-sm);box-shadow:none;transition:transform var(--ease-ui),background-color var(--ease-ui),color var(--ease-ui),border-color var(--ease-ui)}
+.button:hover{transform:translateY(-1px);box-shadow:none}
+.button:active{transform:scale(.98)}
+.button-primary,.button-coral{background:var(--violet);color:#fff}
+.button-primary:hover,.button-coral:hover{background:#4932bf}
+.button-quiet{border:1px solid var(--line);background:#fff;color:var(--ink)}
+.button-quiet:hover{background:#f0efeb}
+.button-light{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.96);color:var(--ink)}
+.nav-link.active:after{background:var(--violet)}
+.nav-link:focus-visible,.nav-link.active{color:#fff}
+.section-kicker,.auth-eyebrow{color:#686570}
+.section-heading h2 span{color:inherit}
+.empty-state,.organizer-empty,.auth-card,.profile-card,.dashboard-card,.admin-panel,.admin-stats article,.scanner-camera,.scanner-result,.manual-search,.manual-ticket,.organizer-form-card{border:1px solid var(--line);border-radius:var(--radius-card);box-shadow:none}
+.public-ticket-panel{border-radius:var(--radius-panel);box-shadow:0 2px 12px rgba(25,22,34,.045)}
+.event-card,.booking-row,.booking-summary,.attendee-stats article,.organizer-event-card,.category-card,.event-facts>div,.public-event-facts>div,.table-wrap,.admin-table-wrap{border-color:var(--line);border-radius:var(--radius-card);box-shadow:none}
+.event-card:focus-within{box-shadow:0 0 0 3px rgba(89,64,216,.2)}
+.event-card:hover{box-shadow:none}
+.event-card-content h3,.event-card-content h3 a,.event-card-content h3 a:hover{color:var(--ink)}
+.event-card-date{color:var(--muted)}
+.home-featured-heading a,.events-results-heading a,.events-pagination a,.back-to-events,.register-prompt-link,.auth-links a,.organizer-section-heading a,.text-action,.category-actions>a{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(38,36,43,.28);text-underline-offset:3px}
+.home-featured-heading h2,.events-page-heading h1,.public-event-main h1,.public-ticket-panel>h2,.auth-card h1,.account-heading h1,.dashboard-page h1,.organizer-heading h1,.admin-page h1,.scanner-page h1{color:var(--ink)}
+main input:not([type=checkbox]):not([type=radio]):not([type=hidden]),main select,main textarea,.form-field input,.form-field textarea,.form-field select,.admin-filter input,.admin-filter select,.admin-form input,.admin-form select,.admin-form textarea,.manual-search input,.ticket-booking-form input,.ticket-booking-form select{min-height:44px;border-color:var(--line);border-radius:var(--radius-sm)}
+main input:focus-visible,main select:focus-visible,main textarea:focus-visible,.form-field input:focus,.form-field textarea:focus,.events-search-field input:focus,.events-category-field select:focus{outline:3px solid rgba(89,64,216,.2);outline-offset:1px;border-color:var(--violet)}
+.organizer-table th,.admin-table th{background:#f2f1ee}
+.status-badge,.status-pill{border-radius:6px}
+.nav-link,.brand,.footer-brand,.site-footer{color:#fff}
+.hero h1 span{color:rgba(255,255,255,.76)}
+.eyebrow-line,.scroll-cue span{background:rgba(255,255,255,.58)}
+@media(prefers-reduced-motion:reduce){.button,.event-card,.nav-link{transition:none!important}}

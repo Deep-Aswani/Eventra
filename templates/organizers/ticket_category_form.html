@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Edit {{ category.name }} | Eventra{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/organizers.css' %}">{% endblock %}
+{% block content %}<section class="organizer-page"><div class="organizer-heading"><div><p class="auth-eyebrow">Ticket setup</p><h1>Edit {{ category.name }}</h1><p>{{ event.title }}</p></div><a class="button button-quiet" href="{% url 'organizers:ticket_categories' event_id=event.pk %}">Back to categories</a></div><form class="organizer-form-card ticket-edit-card" method="post" novalidate>{% csrf_token %}{% include "accounts/_form.html" with form=form %}<button class="button button-primary" type="submit">Save category</button></form></section>{% endblock %}

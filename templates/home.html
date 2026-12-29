@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Eventra | Discover campus events{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/events.css' %}">{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-glow hero-glow-one" aria-hidden="true"></div><div class="hero-glow hero-glow-two" aria-hidden="true"></div>
+  <div class="hero-content">
+    <p class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT GREAT STORY STARTS HERE</p>
+    <h1>Find your people.<br><span>Feel the moment.</span></h1>
+    <p class="hero-copy">Discover the workshops, performances, and campus experiences worth showing up for.</p>
+    <form class="search-form" action="{% url 'events:event_list' %}" method="get" role="search">
+      <label class="sr-only" for="event-search">Search events</label><span class="search-icon" aria-hidden="true">⌕</span>
+      <input id="event-search" name="q" type="search" placeholder="Search events, categories, or places…">
+      <button class="button button-coral" type="submit">Explore events <span aria-hidden="true">→</span></button>
+    </form>
+    <div class="hero-note"><span class="live-dot" aria-hidden="true"></span> Your campus, a little more alive.</div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+    <div class="art-spark spark-one">✦</div><div class="art-spark spark-two">✳</div>
+    <div class="art-card card-back"><span class="art-card-kicker">MAKE IT</span><strong>COUNT</strong><span class="art-card-date">YOUR NEXT CHAPTER</span></div>
+    <div class="art-card card-front"><span class="art-card-icon">✦</span><span class="art-card-kicker">A MOMENT<br>TO REMEMBER</span><strong>starts<br>with you.</strong><span class="art-card-date">DISCOVER SOMETHING NEW&nbsp; ↗</span></div>
+    <div class="art-pill"><span class="pill-star">✦</span><span>GOOD THINGS<br>HAPPEN HERE</span></div>
+  </div>
+  <a class="scroll-cue" href="#events"><span></span> SCROLL TO EXPLORE</a>
+</section>
+<section class="discover-section" id="events">
+  <div class="section-heading"><div><p class="section-kicker">YOUR CAMPUS, YOUR CALENDAR</p><h2>Find your next <span>thing.</span></h2></div><p class="section-description">From first-time experiences to can’t-miss moments, it all starts here.</p></div>
+  {% if featured_event %}<div class="home-featured-heading"><div><p class="section-kicker">A GOOD PLACE TO START</p><h2>Featured event</h2></div><a href="{% url 'events:event_list' %}">Browse every event <span aria-hidden="true">→</span></a></div>{% include "events/_event_card.html" with event=featured_event featured=True %}{% endif %}
+  <div class="home-featured-heading upcoming-heading"><div><p class="section-kicker">SAVE YOUR SPOT</p><h2>Coming up</h2></div><a href="{% url 'events:event_list' %}">Explore events <span aria-hidden="true">→</span></a></div>
+  {% if upcoming_events %}<div class="event-card-grid">{% for event in upcoming_events %}{% include "events/_event_card.html" with event=event %}{% endfor %}</div>{% elif not featured_event %}<div class="empty-state"><div class="empty-icon" aria-hidden="true">✦</div><h3>The good stuff is on its way</h3><p>There aren’t any published events to show just yet. Check back soon for what’s happening around campus.</p><a class="button button-primary" href="{% url 'accounts:register' %}">Create an account</a></div>{% else %}<p class="events-inline-empty">More events are on the way. Check back soon.</p>{% endif %}
+</section>
+{% endblock %}

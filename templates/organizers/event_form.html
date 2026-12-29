@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{% if is_create %}Create an event{% else %}Edit {{ event.title }}{% endif %} | Eventra{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/organizers.css' %}">{% endblock %}
+{% block content %}<section class="organizer-page organizer-form-page"><div class="organizer-heading"><div><p class="auth-eyebrow">Event setup</p><h1>{% if is_create %}Create an event{% else %}Edit event{% endif %}</h1><p>Enter the details attendees need to plan their visit.</p></div>{% if event %}<a class="button button-quiet" href="{% url 'organizers:event_detail' event_id=event.pk %}">Back to event</a>{% endif %}</div>
+<form class="organizer-form-card" method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}{% include "accounts/_form.html" with form=form %}
+  <div class="banner-preview-wrap">{% if form.instance.pk and form.instance.banner_image %}<img class="banner-preview" data-image-preview src="{{ form.instance.banner_image.url }}" alt="Current event banner">{% else %}<img class="banner-preview" data-image-preview alt="Selected event banner" hidden>{% endif %}</div>
+  <div class="form-actions"><button class="button button-quiet" type="submit" name="save_draft" value="1">{% if is_create %}Save draft{% else %}Save changes{% endif %}</button><button class="button button-primary" type="submit" name="submit_for_review" value="1">Save and submit for review</button></div>
+</form></section>{% endblock %}
+{% block extra_js %}<script src="{% static 'js/organizer-banner-preview.js' %}" defer></script>{% endblock %}

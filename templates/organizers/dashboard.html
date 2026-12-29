@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Organizer dashboard | Eventra{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/organizers.css' %}">{% endblock %}
+{% block content %}
+<section class="organizer-page">
+  <div class="organizer-heading"><div><p class="auth-eyebrow">Organizer workspace</p><h1>Welcome, {{ profile.organization_name }}</h1><p>Track your events, ticket sales, and attendance.</p></div><a class="button button-primary" href="{% url 'organizers:event_create' %}">Create event</a></div>
+  <div class="organizer-overview">
+    <div><span>Total events</span><strong>{{ totals.events }}</strong></div><div><span>Published</span><strong>{{ totals.published }}</strong></div><div><span>Tickets sold</span><strong>{{ totals.tickets_sold }}</strong></div><div><span>Paid sales</span><strong>₹{{ totals.gross_sales|floatformat:2 }}</strong></div><div><span>Checked in</span><strong>{{ totals.attendance }}</strong></div>
+  </div>
+  <div class="organizer-section-heading"><div><p class="auth-eyebrow">Your events</p><h2>Event activity</h2></div><a href="{% url 'organizers:event_list' %}">View all events</a></div>
+  {% if events %}<div class="organizer-event-list">{% for event in events %}<article class="organizer-event-card">
+    {% if event.banner_image %}<img class="organizer-event-image" src="{{ event.banner_image.url }}" alt="">{% else %}<div class="organizer-event-image organizer-event-placeholder category-{{ event.category|lower }}" aria-hidden="true">{{ event.get_category_display }}</div>{% endif %}
+    <div class="organizer-event-body"><div class="event-title-row"><div><span class="status-badge status-{{ event.status|lower }}">{{ event.get_status_display }}</span><h3><a href="{% url 'organizers:event_detail' event_id=event.pk %}">{{ event.title }}</a></h3></div><span>{{ event.get_category_display }}</span></div>
+      <p>{{ event.start_time|date:"M j, Y · g:i A" }} · {{ event.venue }}</p>
+      <div class="event-card-metrics"><span>{{ event.summary.tickets_sold }} sold</span><span>{{ event.summary.attendance_count }} checked in</span><span>₹{{ event.summary.gross_sales|floatformat:2 }} paid</span></div>
+      <a class="text-action" href="{% url 'organizers:event_detail' event_id=event.pk %}">Manage event <span aria-hidden="true">→</span></a>
+    </div>
+  </article>{% endfor %}</div>{% else %}<div class="organizer-empty"><h2>Your first event starts here</h2><p>Create an event and submit it for administrator review.</p><a class="button button-primary" href="{% url 'organizers:event_create' %}">Create your first event</a></div>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Ticket sales | {{ event.title }}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/organizers.css' %}">{% endblock %}
+{% block content %}<section class="organizer-page"><div class="organizer-heading"><div><p class="auth-eyebrow">Sales report</p><h1>{{ event.title }}</h1><p>Confirmed ticket quantities and successful payment totals.</p></div><a class="button button-quiet" href="{% url 'organizers:event_detail' event_id=event.pk %}">Back to event</a></div>{% include "organizers/_summary.html" with summary=summary %}
+<div class="table-wrap"><table class="organizer-table"><thead><tr><th>Ticket category</th><th>Price</th><th>Allocated</th><th>Sold</th><th>Reserved</th><th>Available</th><th>Successful payments</th></tr></thead><tbody>{% for category in categories %}<tr><td>{{ category.name }}</td><td>₹{{ category.price|floatformat:2 }}</td><td>{{ category.quantity_available }}</td><td>{{ category.sold }}</td><td>{{ category.reserved }}</td><td>{{ category.remaining }}</td><td>₹{{ category.revenue|floatformat:2 }}</td></tr>{% empty %}<tr><td colspan="7">No ticket categories have been configured.</td></tr>{% endfor %}</tbody></table></div></section>{% endblock %}
